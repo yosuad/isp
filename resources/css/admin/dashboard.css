@@ -1,0 +1,112 @@
+/* ======== DASHBOARD ======== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 220px));
+    gap: 1rem;
+}
+
+/* ======== CARD BASE ======== */
+.dash-card {
+    background-color: var(--blanco);
+    border-radius: 12px;
+    padding: 0.75rem 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    height: fit-content;
+}
+
+.dash-card--wide {
+    grid-column: span 2;
+}
+
+a.dash-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* ======== TOP (card pequeña) ======== */
+.dash-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+/* ======== HEADER (card grande) ======== */
+.dash-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-primary);
+}
+
+/* ======== FILTRO ======== */
+.dash-card__filter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ======== STATS ======== */
+.dash-card__stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.dash-card__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.dash-card__stat-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}
+
+.dash-card__stat-link:hover .dash-card__number {
+    color: var(--color-primary);
+}
+
+/* ======== NÚMERO Y LABEL ======== */
+.dash-card__number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary_color);
+}
+
+.dash-card__label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--secondary_color);
+}
+
+/* ======== ICONO ======== */
+.dash-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    background-color: var(--color__input);
+    flex-shrink: 0;
+}
+
+.dash-card__icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    stroke: var(--primary_color);
+}

@@ -1,0 +1,11 @@
+.table-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+
+.table-toolbar .form-group__input {
+    width: auto;
+    min-width: 180px;
+}
+

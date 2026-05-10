@@ -1,0 +1,100 @@
+/* ======== TABLE ======== */
+.table-container {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.data-table thead {
+    background-color: var(--secondary_color);
+    color: var(--blanco);
+}
+
+.data-table th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+.data-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* ======== BOTONES ACCIÓN ======== */
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-action--edit {
+    background-color: var(--primary_color);
+    color: var(--blanco);
+}
+
+.btn-action--edit:hover {
+    opacity: 0.85;
+}
+
+.btn-action--delete {
+    background-color: transparent;
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger);
+}
+
+.btn-action--delete:hover {
+    background-color: var(--color-danger);
+    color: var(--blanco);
+}
+
+/* ======== CELDA ACCIONES ======== */
+.data-table__cell--actions {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+/* ======== PAGINACIÓN ======== */
+.pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.app-footer {
+    padding: 1rem 1.5rem;
+    text-align: center;
+    border-top: 1px solid var(--color__input);
+}
+
+.app-footer__text {
+    font-size: 0.8rem;
+    color: var(--secondary_color);
+}
+
+.app-footer__link {
+    color: var(--primary_color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.app-footer__link:hover {
+    text-decoration: underline;
+}

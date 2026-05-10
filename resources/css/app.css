@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ======== VARIABLES ======== */
+:root {
+    --fuenteHeading:        'PT Sans', sans-serif;
+    --fuenteParrafos:       'Open Sans', sans-serif;
+    --primary_color:        #0064B2;
+    --secondary_color:      #344767;
+    --color-primary:        #00165F;
+    --color-secondary:      #F7941D;
+    --color-accent:         #FFC20E;
+    --blanco:               #ffffff;
+    --negro:                #000000;
+    --sidebar-width:        7rem;
+    --sidebar-expanded:     18rem;
+    --color__input:         #E6E6FA;
+    --complementary-light:  #ADD8E6;
+    --activeColor:          #10b981;
+    --pendingColor:         #f59e0b;
+    --color-danger:         #ef4444;
+    --color-users:          #3b82f6;
+    --color-activity:       #8b5cf6;
+    --color-alerts:         #ef4444;
+    --color-management:     #ec4899;
+}
+
+/* ======== RESET ======== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    box-sizing: border-box;    
+}
+
+body {
+    font-family: var(--fuenteParrafos);   
+    line-height: 2;
+}
+
+/* Solo el layout del admin usa la escala 62.5% */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+    font-size: 16px; /* reset para el contenido */
+}
+
+
+
+a { text-decoration: none; }
+img { max-width: 100%; }
+
+
+/* ======== GUEST LAYOUT (LOGIN) ======== */
+body.guest-body {
+    font-size: 1.6rem;
+}
+
+/* ======== LOGO LOGIN ======== */
+.login-logo {
+    width: 5rem;
+    height: auto;
+}
+
+/* ======== LAYOUT PRINCIPAL ======== */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    min-height: 100vh;
+    transition: margin-left 0.5s linear;
+}
+
+.page-header {
+    background-color: var(--blanco);
+    padding: 1rem 1.5rem;
+}
+
+.page-body {
+    padding: 1.5rem;
+}
+
+/* ======== SIDEBAR ======== */
+.sidenav {
+    cursor: pointer;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    padding: 0 1.2rem;
+    color: var(--blanco);
+    overflow: hidden;
+    transition: all 0.5s linear;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--secondary_color) 100%);
+    z-index: 9999;
+}
+
+.sidenav:hover {
+    width: var(--sidebar-expanded);
+    transition: 0.5s;
+}
+
+.sidenav__header {
+    padding: 3rem 0 3rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    border-bottom: 2px solid var(--blanco);
+}
+
+.sidenav__logo {
+    padding-left: 1rem;
+    display: block;
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.sidenav__title {
+    margin-top: -0.1rem;
+    color: var(--blanco);
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sidenav__nav {
+    height: 88%;
+    position: relative;
+    list-style: none;
+    padding: 0;
+}
+
+.sidenav__item {
+    padding: 1rem;
+    margin: 8px 0;
+    border-radius: 8px;
+    transition: all 0.5s ease-in-out;
+}
+
+.sidenav__link {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    position: relative;
+    overflow: hidden;
+    color: var(--blanco);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    gap: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidenav__link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: var(--blanco);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.sidenav__link:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--blanco) !important;
+    transform: translateX(5px);
+}
+
+.sidenav__link:hover::before {
+    transform: scaleY(1);
+}
+
+.sidenav__link:focus,
+.sidenav__link:active {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.15);
+    box-shadow: none;
+}
+
+.sidenav__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.sidenav__icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--blanco);
+}
+
+.sidenav__link-text {
+    font-size: 15px;
+    white-space: nowrap;
+    color: var(--blanco);
+}
