@@ -1,7 +1,6 @@
-<x-portal-layout>
-    <x-slot name="header">
-        Mi Contrato
-    </x-slot>
+@extends('layouts.portal')
+
+@section('content')
 
     @push('styles')
         @vite('resources/css/portal/contract.css')
@@ -179,4 +178,5 @@
         </div>
     </div> 
 
-</x-portal-layout>
+
+@endsection

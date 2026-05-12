@@ -27,7 +27,7 @@
 
             <!-- Preinscritos -->
             <li class="sidenav__item">
-                <a class="sidenav__link" href="{{ route('pre_registration.index') }}">
+                <a class="sidenav__link" href="{{ route('preregistration.index') }}">
                     <span class="sidenav__icon"><i data-lucide="user-plus"></i></span>
                     <span class="sidenav__link-text">Preinscritos</span>
                 </a>
@@ -47,6 +47,16 @@
                 <a class="sidenav__link" href="{{ route('clients.index') }}">
                     <span class="sidenav__icon"><i data-lucide="users"></i></span>
                     <span class="sidenav__link-text">Clientes</span>
+                </a>
+            </li>
+
+            <!-- facturación -->
+            <li class="sidenav__item">
+                <a class="sidenav__link" href="{{ route('clients.index') }}">
+                    <span class="sidenav__icon">
+                        <i data-lucide="receipt"></i>
+                    </span>
+                    <span class="sidenav__link-text">Facturación</span>
                 </a>
             </li>
 

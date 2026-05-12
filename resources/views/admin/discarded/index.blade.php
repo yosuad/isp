@@ -38,7 +38,7 @@
                             <td>{{ $item->pre_registered_at ? \Carbon\Carbon::parse($item->pre_registered_at)->format('d/m/Y') : 'N/A' }}</td>
                             <td>
                                 <div class="data-table__cell--actions">
-                                    <a href="{{ route('pre_registration.edit', $item->user->id) }}"
+                                    <a href="{{ route('preregistration.edit', $item->user->id) }}"
                                         class="btn-action btn-action--edit">
                                         <i data-lucide="pencil"></i>
                                     </a>

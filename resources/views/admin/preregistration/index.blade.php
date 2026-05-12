@@ -20,7 +20,7 @@
         {{-- CREAR NUEVO PREINSCRITO --}}
         @can('crear_preinscrito')
             <div class="table-toolbar">
-                <a href="{{ route('pre_registration.create') }}" class="btn-action btn-action--edit">
+                <a href="{{ route('preregistration.create') }}" class="btn-action btn-action--edit">
                     <i data-lucide="user-plus"></i>
                     Nuevo preinscrito
                 </a>
@@ -54,7 +54,7 @@
 
                                     {{-- Editar --}}
                                     @can('editar_preinscrito')
-                                        <a href="{{ route('pre_registration.edit', $user->id) }}"
+                                        <a href="{{ route('preregistration.edit', $user->id) }}"
                                             class="btn-action btn-action--edit">
                                             <i data-lucide="pencil"></i>
                                         </a>
@@ -73,7 +73,7 @@
                                     {{-- Eliminar --}}
                                     @can('eliminar_preinscrito')
                                         <form id="form-delete-{{ $user->id }}"
-                                            action="{{ route('pre_registration.destroy', $user->id) }}"
+                                            action="{{ route('preregistration.destroy', $user->id) }}"
                                             method="POST">
                                             @csrf
                                             @method('DELETE')

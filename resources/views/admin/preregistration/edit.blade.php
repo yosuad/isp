@@ -101,9 +101,9 @@
             </div>
         </div>
 
-        {{-- BLOQUE 2: Datos de instalación --}}
+        {{-- BLOQUE 2: Datos del servicio --}}
         <div class="form-section">
-            <h3 class="form-section__title">Datos de instalación</h3>
+            <h3 class="form-section__title">Datos del servicio</h3>
             <div class="form-grid">
 
                 <div class="form-group">
@@ -171,7 +171,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="visit_schedule" class="form-group__label">Horario de visita</label>
+                    <label for="visit_schedule" class="form-group__label">Horario preferido del cliente</label>
                     <select id="visit_schedule" name="visit_schedule" class="form-group__input">
                         <option value="" disabled selected>Seleccione una opción</option>
                         <option value="am"
@@ -184,7 +184,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="installation_date" class="form-group__label">Fecha de instalación</label>
+                    <label for="installation_date" class="form-group__label">Posible fecha de instalación</label>
                     <input type="date" id="installation_date" name="installation_date" class="form-group__input"
                         value="{{ old('installation_date', $userService->installation_date ? \Carbon\Carbon::parse($userService->installation_date)->format('Y-m-d') : '') }}">
                 </div>
@@ -217,11 +217,9 @@
             <h3 class="form-section__title">Documentos</h3>
             <div class="form-grid">
 
-                {{-- Cédula --}}
                 <div class="form-group">
                     <label for="document_file" class="form-group__label">Cédula, Pasaporte, Cédula de extranjería o
                         PPT</label>
-
                     @if ($user->document_file && Storage::disk('local')->exists($user->document_file))
                         @php
                             $mimeType = Storage::disk('local')->mimeType($user->document_file);
@@ -231,25 +229,20 @@
                             @if (Str::startsWith($mimeType, 'image/'))
                                 <img src="data:{{ $mimeType }};base64,{{ $base64 }}"
                                     class="doc-preview__thumb">
-                            @elseif($mimeType === 'application/pdf')
+                            @elseif ($mimeType === 'application/pdf')
                                 <iframe src="data:{{ $mimeType }};base64,{{ $base64 }}"
                                     class="doc-preview__iframe"></iframe>
                             @endif
                             <a href="{{ URL::temporarySignedRoute('clients.document.view', now()->addSeconds(30), $user->id) }}"
-                                target="_blank" class="btn-action btn-action--edit">
-                                Ver documento
-                            </a>
+                                target="_blank" class="btn-action btn-action--edit">Ver documento</a>
                         </div>
                     @endif
-
                     <input type="file" id="document_file" name="document_file" class="form-group__input"
                         accept="application/pdf,image/*">
                 </div>
 
-                {{-- Cuenta de servicios --}}
                 <div class="form-group">
                     <label for="service_file" class="form-group__label">Cuenta de servicios</label>
-
                     @if ($userService && $userService->service_file && Storage::disk('local')->exists($userService->service_file))
                         @php
                             $mimeType2 = Storage::disk('local')->mimeType($userService->service_file);
@@ -259,19 +252,16 @@
                             @if (Str::startsWith($mimeType2, 'image/'))
                                 <img src="data:{{ $mimeType2 }};base64,{{ $base642 }}"
                                     class="doc-preview__thumb">
-                            @elseif($mimeType2 === 'application/pdf')
+                            @elseif ($mimeType2 === 'application/pdf')
                                 <iframe src="data:{{ $mimeType2 }};base64,{{ $base642 }}"
                                     class="doc-preview__iframe"></iframe>
                             @endif
                             <div class="doc-preview__actions">
                                 <a href="{{ URL::temporarySignedRoute('clients.service_file.view', now()->addSeconds(30), $userService->id) }}"
-                                    target="_blank" class="btn-action btn-action--edit">
-                                    Ver documento
-                                </a>
+                                    target="_blank" class="btn-action btn-action--edit">Ver documento</a>
                             </div>
                         </div>
                     @endif
-
                     <input type="file" id="service_file" name="service_file" class="form-group__input"
                         accept="application/pdf,image/*">
                 </div>
@@ -288,5 +278,7 @@
         </div>
 
     </form>
-
+    @push('scripts')
+        @vite('resources/js/forms/validate-form.js')
+    @endpush
 </x-app-layout>

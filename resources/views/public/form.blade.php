@@ -10,25 +10,47 @@
     <meta property="og:description" content="Registra tu información con Cablenet.">
     <meta property="og:image" content="{{ asset('assets/img/preview.jpg') }}">
     <title>Formulario Cablenet</title>
-    <link rel="icon" href="{{ asset('assets/img/favicon.ico') }}" type="image/x-icon">
+    <link rel="icon" href="{{ asset('assets/img/favicon.png') }}" type="image/x-icon">
     @vite(['resources/css/admin/clients/form.css', 'resources/js/app.js'])
 </head>
 
 <body class="form-page">
     <main class="form-wrapper" x-data="{
         paso: 1,
+        labels: {
+            'name': 'Nombre completo',
+            'document_type': 'Tipo de documento',
+            'document_number': 'Número de documento',
+            'mobile': 'Celular',
+            'email': 'Correo electrónico',
+            'address': 'Dirección',
+            'neighborhood': 'Barrio',
+            'stratum': 'Estrato',
+            'service_id': 'Servicio',
+            'visit_schedule': 'Horario de visita',
+        },
         siguiente(campos) {
-            let valido = true;
+            let primerError = null;
             campos.forEach(id => {
                 const el = document.getElementById(id);
                 if (!el.value.trim()) {
                     el.style.borderColor = 'var(--cn-error)';
-                    valido = false;
+                    if (!primerError) primerError = el;
                 } else {
                     el.style.borderColor = '';
                 }
             });
-            if (valido) this.paso++;
+            if (primerError) {
+                const nombre = this.labels[primerError.id] || primerError.id;
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Campo requerido',
+                    text: 'El campo ' + nombre + ' es obligatorio.',
+                    confirmButtonColor: '#0064B2',
+                });
+                return;
+            }
+            this.paso++;
         }
     }">
 
@@ -196,7 +218,20 @@
                     <div class="form__actions form__actions--split">
                         <button type="button" class="btn btn--ghost" @click="paso = 1">← Anterior</button>
                         <button type="button" class="btn btn--primary"
-                            @click="siguiente(['address', 'neighborhood', 'stratum', 'service_id', 'visit_schedule'])">
+                            @click="
+                                const addr = document.getElementById('address');
+                                if (addr.value.trim() && !/\d/.test(addr.value)) {
+                                    addr.style.borderColor = 'var(--cn-error)';
+                                    Swal.fire({
+                                        icon: 'warning',
+                                        title: 'Dirección inválida',
+                                        text: 'La dirección debe ser real.',
+                                        confirmButtonColor: '#0064B2',
+                                    });
+                                    return;
+                                }
+                                siguiente(['address', 'neighborhood', 'stratum', 'service_id', 'visit_schedule']);
+                            ">
                             Siguiente →
                         </button>
                     </div>
@@ -219,7 +254,22 @@
 
                     <div class="form__actions form__actions--split">
                         <button type="button" class="btn btn--ghost" @click="paso = 2">← Anterior</button>
-                        <button type="submit" class="btn btn--primary">Enviar información</button>
+                        <button type="submit" class="btn btn--primary"
+                            @click.prevent="
+                                const refTel = document.getElementById('ref_telefono');
+                                if (refTel && refTel.value.trim() && !/^\d+$/.test(refTel.value)) {
+                                    Swal.fire({
+                                        icon: 'warning',
+                                        title: 'Teléfono inválido',
+                                        text: 'El teléfono de referencia debe contener solo números.',
+                                        confirmButtonColor: '#0064B2',
+                                    });
+                                    return;
+                                }
+                                $el.closest('form').submit();
+                            ">
+                            Enviar información
+                        </button>
                     </div>
                 </section>
 
@@ -243,6 +293,8 @@
             }, 1000);
         </script>
     @endif
+
+    @vite('resources/js/forms/validate-form.js')
 
 </body>
 

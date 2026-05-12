@@ -51,18 +51,37 @@
                             <td>{{ $user->email }}</td>
                             <td>
                                 <div class="data-table__cell--actions">
-                                    <a href="{{ route('clients.edit', $user->id) }}"
-                                        class="btn-action btn-action--edit">
-                                        <i data-lucide="pencil"></i>
-                                    </a>
-                                    <form action="{{ route('clients.destroy', $user->id) }}" method="POST"
-                                        onsubmit="return confirm('¿Deseas eliminar a {{ $user->name }}?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn-action btn-action--delete">
-                                            <i data-lucide="trash-2"></i>
-                                        </button>
-                                    </form>
+
+                                    {{-- Editar --}}
+                                    @can('editar_cliente')
+                                        <a href="{{ route('clients.edit', $user->id) }}"
+                                            class="btn-action btn-action--edit">
+                                            <i data-lucide="pencil"></i>
+                                        </a>
+                                    @endcan
+
+                                    {{-- Revisar --}}
+                                    @can('ver_cliente')
+                                        <a href="{{ route('clients.review', $user->id) }}"
+                                            class="btn-action btn-action--view">
+                                            <i data-lucide="clipboard-check"></i>
+                                        </a>
+                                    @endcan
+
+                                    {{-- Eliminar --}}
+                                    @can('eliminar_cliente')
+                                        <form id="form-delete-{{ $user->id }}"
+                                            action="{{ route('clients.destroy', $user->id) }}"
+                                            method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="button" class="btn-action btn-action--delete"
+                                                onclick="confirmarEliminar({{ $user->id }}, '{{ addslashes($user->name) }}')">
+                                                <i data-lucide="trash-2"></i>
+                                            </button>
+                                        </form>
+                                    @endcan
+
                                 </div>
                             </td>
                         </tr>

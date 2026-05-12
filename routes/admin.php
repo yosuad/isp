@@ -27,10 +27,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     // ===========================================================
     //  PREINSCRITOS
-    //  Prefijo: /pre-registration
-    //  Nombre:  pre_registration.*
+    //  Prefijo: /pre registration
+    //  Nombre:  pre registration.*
     // ===========================================================
-    Route::prefix('pre-registration')->name('pre_registration.')->group(function () {
+    Route::prefix('preregistration')->name('preregistration.')->group(function () {
         Route::get('/',              [PreRegistrationController::class, 'index'])->name('index');
         Route::get('/create',        [PreRegistrationController::class, 'create'])->name('create');
         Route::post('/',             [PreRegistrationController::class, 'store'])->name('store');
@@ -53,23 +53,23 @@ Route::middleware(['auth', 'admin'])->group(function () {
         Route::post('/',             [PendingController::class, 'store'])->name('store');
 
         // Vista cajera/admin — editar datos del cliente y servicio
-        Route::get('/{id}/edit',     [PendingController::class, 'edit'])->name('edit');
+        Route::get('/{id}/edit',          [PendingController::class, 'edit'])->name('edit');
         Route::put('/{id}/update-client', [PendingController::class, 'updateClient'])->name('update_client');
 
         // Vista técnico/admin — revisar solicitud, técnicos, equipos
-        Route::get('/{id}/review',   [PendingController::class, 'review'])->name('review');
-        Route::put('/{id}/update-review', [PendingController::class, 'updateReview'])->name('update_review');
+        Route::get('/{id}/review',         [PendingController::class, 'review'])->name('review');
+        Route::put('/{id}/update-review',  [PendingController::class, 'updateReview'])->name('update_review');
 
-        // Update general (pendiente de eliminar cuando update_client y update_review estén listos)
-        Route::put('/{id}',          [PendingController::class, 'update'])->name('update');
-
-        Route::delete('/{id}',       [PendingController::class, 'destroy'])->name('destroy');
+        Route::delete('/{id}', [PendingController::class, 'destroy'])->name('destroy');
 
         // Habilitar acceso al portal del cliente
         Route::post('/{id}/enable-portal',   [PendingController::class, 'enablePortal'])->name('enable_portal');
 
         // Limpiar firma del contrato
         Route::post('/{id}/clear-signature', [PendingController::class, 'clearSignature'])->name('clear_signature');
+
+        // Restablecer contraseña del cliente
+        Route::post('/{id}/reset-password',  [PendingController::class, 'resetPassword'])->name('reset_password');
     });
 
     // ===========================================================
@@ -78,12 +78,15 @@ Route::middleware(['auth', 'admin'])->group(function () {
     //  Nombre:  clients.*
     // ===========================================================
     Route::prefix('clients')->name('clients.')->group(function () {
-        Route::get('/',              [AdminClientController::class, 'index'])->name('index');
-        Route::get('/{id}/edit',     [AdminClientController::class, 'edit'])->name('edit');
-        Route::put('/{id}',          [AdminClientController::class, 'update'])->name('update');
-        Route::delete('/{id}',       [AdminClientController::class, 'destroy'])->name('destroy');
+        Route::get('/',                      [AdminClientController::class, 'index'])->name('index');
+        Route::get('/{id}/edit',             [AdminClientController::class, 'edit'])->name('edit');
+        Route::put('/{id}',                  [AdminClientController::class, 'update'])->name('update');
+        Route::get('/{id}/review',           [AdminClientController::class, 'review'])->name('review');
+        Route::post('/{id}/request',         [AdminClientController::class, 'createRequest'])->name('request');
+        Route::delete('/{id}',               [AdminClientController::class, 'destroy'])->name('destroy');
+        Route::post('/{id}/clear-signature', [AdminClientController::class, 'clearSignature'])->name('clear_signature');
+        Route::post('/{id}/reset-password',  [AdminClientController::class, 'resetPassword'])->name('reset_password');
     });
-
     // ===========================================================
     //  DESCARTADOS
     //  Prefijo: /discarded
@@ -105,7 +108,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/profile',    [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile',  [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-
 });
 
 // ===============================================================

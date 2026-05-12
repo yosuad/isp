@@ -32,12 +32,6 @@
     @php
         $userService = $serviceRequest->userService;
         $user = $userService->user;
-        $historial = $userService
-            ->serviceRequests()
-            ->where('id', '!=', $serviceRequest->id)
-            ->where('request_status', 'cancelado')
-            ->orderBy('created_at', 'desc')
-            ->get();
     @endphp
 
     <form id="form-pending" method="POST" action="{{ route('pending.update_client', $serviceRequest->id) }}"
@@ -108,6 +102,14 @@
             <div class="form-grid">
 
                 <div class="form-group">
+                    <label class="form-group__label">Fecha de instalación</label>
+                    <input type="text" class="form-group__input"
+                        value="{{ $userService->activated_at ? \Carbon\Carbon::parse($userService->activated_at)->format('d/m/Y') : 'Sin fecha' }}"
+                        disabled>
+                </div>
+
+
+                <div class="form-group">
                     <label for="address" class="form-group__label">Dirección</label>
                     <input type="text" id="address" name="address" class="form-group__input"
                         value="{{ old('address', $userService->address) }}" required>
@@ -163,9 +165,16 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="installation_date" class="form-group__label">Fecha de instalación</label>
-                    <input type="date" id="installation_date" name="installation_date" class="form-group__input"
-                        value="{{ old('installation_date', $userService->installation_date ? \Carbon\Carbon::parse($userService->installation_date)->format('Y-m-d') : '') }}">
+                    <label for="visit_schedule" class="form-group__label">Horario preferido del cliente</label>
+                    <select id="visit_schedule" name="visit_schedule" class="form-group__input">
+                        <option value="" disabled>Seleccione una opción</option>
+                        <option value="am"
+                            {{ old('visit_schedule', $userService->visit_schedule) == 'am' ? 'selected' : '' }}>7 am a
+                            12 pm</option>
+                        <option value="pm"
+                            {{ old('visit_schedule', $userService->visit_schedule) == 'pm' ? 'selected' : '' }}>12 pm a
+                            4 pm</option>
+                    </select>
                 </div>
 
             </div>
@@ -250,7 +259,6 @@
             <h3 class="form-section__title">Contrato y portal</h3>
             <div class="form-grid">
 
-                {{-- Número de contrato --}}
                 <div class="form-group">
                     <label for="contract_number" class="form-group__label">Número de contrato</label>
                     <input type="text" id="contract_number" name="contract_number" class="form-group__input"
@@ -258,7 +266,6 @@
                         placeholder="Ej: CNT-2024-001">
                 </div>
 
-                {{-- Firma del contrato --}}
                 <div class="form-group">
                     <label class="form-group__label">Firma del contrato</label>
                     @if ($userService->contract && $userService->contract->signed_at)
@@ -280,7 +287,6 @@
                     @endif
                 </div>
 
-                {{-- Acceso al portal --}}
                 <div class="form-group">
                     <label class="form-group__label">Acceso al portal</label>
                     @if ($userService->portal_enabled)
@@ -314,15 +320,28 @@
         </form>
     @endif
 
-    @if (!$userService->portal_enabled)
-        <div class="form-actions" style="margin-top: 0.5rem;">
+    <div class="form-actions" style="margin-top: 0.5rem; gap: 0.5rem;">
+
+        {{-- Permitir firmar --}}
+        @if (!$userService->portal_enabled)
             <form method="POST" action="{{ route('pending.enable_portal', $serviceRequest->id) }}">
                 @csrf
                 <button type="submit" class="btn-action btn-action--edit">
                     <i data-lucide="unlock"></i> Permitir firmar
                 </button>
             </form>
-        </div>
-    @endif
+        @endif
+
+        {{-- Restablecer contraseña --}}
+        @if ($userService->portal_enabled)
+            <form method="POST" action="{{ route('pending.reset_password', $serviceRequest->id) }}">
+                @csrf
+                <button type="submit" class="btn-action btn-action--view">
+                    <i data-lucide="key-round"></i> Restablecer contraseña
+                </button>
+            </form>
+        @endif
+
+    </div>
 
 </x-app-layout>

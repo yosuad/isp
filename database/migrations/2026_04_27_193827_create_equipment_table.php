@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('equipment', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_service_id')->constrained('user_services')->onDelete('cascade');
-            $table->enum('type', ['router', 'onu', 'otro']);
+            $table->enum('type', ['router', 'onu', 'deco', 'otro']);
             $table->string('serial')->unique();
             $table->dateTime('assigned_at')->nullable();
             $table->dateTime('returned_at')->nullable();

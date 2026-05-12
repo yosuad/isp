@@ -65,11 +65,20 @@ class PendingController extends Controller
         $equipment   = $userService->equipment()->latest()->first();
         $technicians = \App\Models\User::role('Tecnico')->get();
 
+        $historial = $userService
+            ->serviceRequests()
+            ->with('technicians')
+            ->where('id', '!=', $serviceRequest->id)
+            ->where('request_status', 'cancelado')
+            ->orderBy('created_at', 'desc')
+            ->get();
+
         return view('admin.pending.review', compact(
             'serviceRequest',
             'userService',
             'equipment',
             'technicians',
+            'historial',
         ));
     }
 
@@ -92,8 +101,8 @@ class PendingController extends Controller
             'stratum'           => 'nullable|string',
             'service_id'        => 'required|exists:services,id',
             'price'             => 'required|exists:service_prices,id',
-            'service_status'    => 'required|string',
             'installation_date' => 'nullable|date',
+            'visit_schedule'    => 'nullable|in:am,pm',
             'ref_nombre'        => 'nullable|string|max:255',
             'ref_telefono'      => 'nullable|string|max:20',
             'contract_number'   => 'nullable|string|max:100',
@@ -121,8 +130,8 @@ class PendingController extends Controller
                 'stratum'           => $validated['stratum'] ?? null,
                 'service_id'        => $validated['service_id'],
                 'service_price_id'  => $validated['price'],
-                'service_status'    => $validated['service_status'],
                 'installation_date' => $validated['installation_date'] ?? null,
+                'visit_schedule'    => $validated['visit_schedule'] ?? null,
             ]);
 
             // 3. Referencia personal
@@ -144,9 +153,10 @@ class PendingController extends Controller
 
                 if ($contratoExistente) {
                     \DB::rollBack();
-                    return back()->withErrors(['error' => 'El número de contrato ' . $validated['contract_number'] . ' ya está registrado.']);
+                    return back()
+                        ->withErrors(['error' => 'El número de contrato ' . $validated['contract_number'] . ' ya está registrado.'])
+                        ->withInput();
                 }
-
                 \App\Models\Contract::updateOrCreate(
                     ['user_service_id' => $userService->id],
                     ['contract_number' => $validated['contract_number']]
@@ -176,6 +186,8 @@ class PendingController extends Controller
         }
     }
 
+
+
     // update review
     public function updateReview(Request $request, $id)
     {
@@ -194,27 +206,40 @@ class PendingController extends Controller
             'technicians.*'    => 'exists:users,id',
         ]);
 
+        // Validar nota obligatoria si se marca como completado
+        if ($validated['request_status'] === 'completado' && empty($validated['note'])) {
+            return back()->withErrors(['error' => 'Debe ingresar una nota con las novedades antes de marcar como completado.']);
+        }
+
         \DB::beginTransaction();
 
         try {
             // Si se reprograma — marcar actual como cancelado y crear nueva solicitud
             if ($request->filled('reprogramar')) {
+                $tecnicosActuales = $serviceRequest->technicians->pluck('id')->toArray();
+
                 $serviceRequest->update([
                     'request_status' => 'cancelado',
-                    'note'           => $validated['note'] ?? null,
+                    'note'           => $request->input('nota_cancelada') ?? null,
                 ]);
 
                 $nuevo = ServiceRequest::create([
-                    'user_service_id' => $serviceRequest->user_service_id,
-                    'type'            => $serviceRequest->type,
-                    'request_status'  => 'pendiente',
+                    'user_service_id'  => $serviceRequest->user_service_id,
+                    'type'             => $serviceRequest->type,
+                    'request_status'   => 'pendiente',
+                    'visit_date'       => $validated['visit_date'] ?? null,
+                    'visit_time_start' => $validated['visit_time_start'] ?? null,
+                    'note'             => null,
                 ]);
+
+                // Mantener los mismos técnicos en la nueva solicitud
+                $nuevo->technicians()->sync($tecnicosActuales);
 
                 \DB::commit();
 
                 return redirect()
-                    ->route('pending.edit', $nuevo->id)
-                    ->with('success', 'Visita reprogramada correctamente.');
+                    ->route('pending.index')
+                    ->with('success', 'Solicitud actualizada correctamente.');
             }
 
             // 1. Actualizar la solicitud
@@ -278,19 +303,21 @@ class PendingController extends Controller
             if ($validated['request_status'] === 'completado') {
                 $serviceRequest->userService->update([
                     'service_status' => 'activo',
+                    'activated_at'   => now(),
                 ]);
             }
 
             \DB::commit();
 
             return redirect()
-                ->route('pending.edit', $serviceRequest->id)
+                ->route('pending.review', $serviceRequest->id)
                 ->with('success', 'Solicitud actualizada correctamente.');
         } catch (\Throwable $e) {
             \DB::rollBack();
             return back()->withErrors(['error' => 'Error al guardar: ' . $e->getMessage()]);
         }
     }
+
 
     // HABILITAR PORTAL DE USUARIO
     public function enablePortal($id)
@@ -306,14 +333,32 @@ class PendingController extends Controller
 
         $userService->update(['portal_enabled' => true]);
 
+        $password       = 'Cablenet' . now()->year;
         $user           = $userService->user;
-        $user->password = 'Cablenet2026';
+        $user->password = bcrypt($password);
         $user->save();
 
         return redirect()
             ->route('pending.edit', $id)
-            ->with('success', 'Portal habilitado correctamente.');
+            ->with('success', 'Portal habilitado correctamente. Contraseña: ' . $password);
     }
+
+    // RESTABLECER CONTRASEÑA DEL CLIENTE
+    public function resetPassword($id)
+    {
+        $serviceRequest = ServiceRequest::findOrFail($id);
+        $user           = $serviceRequest->userService->user;
+        $password       = 'Cablenet' . now()->year;
+
+        $user->update(['password' => bcrypt($password)]);
+
+        return redirect()
+            ->route('pending.edit', $id)
+            ->with('success', 'Contraseña restablecida correctamente. Nueva contraseña: ' . $password);
+    }
+
+
+
 
     // Eliminar solicitud
     public function destroy($id)

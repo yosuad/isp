@@ -3,7 +3,7 @@
         Pendientes
     </x-slot>
 
-    @if(session('success'))
+    @if (session('success'))
         <script>
             document.addEventListener('DOMContentLoaded', () => {
                 Swal.fire({
@@ -22,13 +22,14 @@
                 <thead>
                     <tr>
                         <th>Nombre</th>
-                        <th>Tipo de documento</th>
                         <th>Documento</th>
                         <th>Dirección</th>
                         <th>Celular</th>
-                        <th>Teléfono</th>
                         <th>Estado del servicio</th>
                         <th>Tipo de solicitud</th>
+                        <th>Estado solicitud</th>
+                        <th>Fecha instalación</th>
+                        <th>Hora visita</th>
                         <th>Acciones</th>
                     </tr>
                 </thead>
@@ -40,13 +41,22 @@
                         @endphp
                         <tr>
                             <td>{{ $user->name }}</td>
-                            <td>{{ $user->document_type }}</td>
                             <td>{{ $user->document_number }}</td>
                             <td>{{ $userService->address ?? 'N/A' }}</td>
                             <td>{{ $user->mobile }}</td>
-                            <td>{{ $user->phone ?? 'N/A' }}</td>
                             <td>{{ ucfirst($userService->service_status) }}</td>
                             <td>{{ ucfirst($serviceRequest->type) }}</td>
+                            <td>{{ ucfirst(str_replace('_', ' ', $serviceRequest->request_status)) }}</td>
+                            <td>
+                                {{ $userService->installation_date
+                                    ? \Carbon\Carbon::parse($userService->installation_date)->format('d/m/Y')
+                                    : '—' }}
+                            </td>
+                            <td>
+                                {{ $serviceRequest->visit_time_start
+                                    ? \Carbon\Carbon::parse($serviceRequest->visit_time_start)->format('h:i a')
+                                    : '—' }}
+                            </td>
                             <td>
                                 <div class="data-table__cell--actions">
 
@@ -60,10 +70,12 @@
 
                                     {{-- Revisar --}}
                                     @can('revisar_pendiente')
-                                        <a href="{{ route('pending.review', $serviceRequest->id) }}"
-                                            class="btn-action btn-action--view">
-                                            <i data-lucide="clipboard-check"></i>
-                                        </a>
+                                        @if ($userService->portal_enabled && $userService->contract && $userService->contract->signed_at)
+                                            <a href="{{ route('pending.review', $serviceRequest->id) }}"
+                                                class="btn-action btn-action--view">
+                                                <i data-lucide="clipboard-check"></i>
+                                            </a>
+                                        @endif
                                     @endcan
 
                                     {{-- Eliminar --}}
@@ -74,7 +86,8 @@
                                             @csrf
                                             @method('DELETE')
                                             <button type="button" class="btn-action btn-action--delete"
-                                                onclick="confirmarEliminar({{ $serviceRequest->id }}, '{{ addslashes($user->name) }}')">
+                                            onclick="confirmarEliminarPending({{ $serviceRequest->id }}, '{{ addslashes($user->name) }}', '{{ ucfirst($serviceRequest->type) }}')"
+                                                >
                                                 <i data-lucide="trash-2"></i>
                                             </button>
                                         </form>
@@ -85,7 +98,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="9" class="text-center">No hay solicitudes pendientes.</td>
+                            <td colspan="10" class="text-center">No hay solicitudes pendientes.</td>
                         </tr>
                     @endforelse
                 </tbody>

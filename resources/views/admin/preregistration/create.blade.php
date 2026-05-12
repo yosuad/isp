@@ -3,7 +3,7 @@
         Registrar preinscrito
     </x-slot>
 
-    @if(session('success'))
+    @if (session('success'))
         <script>
             document.addEventListener('DOMContentLoaded', () => {
                 Swal.fire({
@@ -22,15 +22,14 @@
                 Swal.fire({
                     icon: 'error',
                     title: 'Error al guardar',
-                    html: '{!! implode("<br>", $errors->all()) !!}',
+                    html: '{!! implode('<br>', $errors->all()) !!}',
                     confirmButtonColor: '#0064B2',
                 });
             });
         </script>
     @endif
 
-    <form id="form-create" method="POST" action="{{ route('pre_registration.store') }}"
-        enctype="multipart/form-data">
+    <form id="form-create" method="POST" action="{{ route('pre_registration.store') }}" enctype="multipart/form-data">
         @csrf
 
         {{-- BLOQUE 1: Datos personales --}}
@@ -104,8 +103,10 @@
                     <label for="stratum" class="form-group__label">Estrato</label>
                     <select id="stratum" name="stratum" class="form-group__input">
                         <option value="" disabled selected>Seleccione una opción</option>
-                        <option value="1-3" {{ old('stratum') == '1-3' ? 'selected' : '' }}>Estrato 1, 2 o 3</option>
-                        <option value="4-6" {{ old('stratum') == '4-6' ? 'selected' : '' }}>Estrato 4, 5 o 6</option>
+                        <option value="1-3" {{ old('stratum') == '1-3' ? 'selected' : '' }}>Estrato 1, 2 o 3
+                        </option>
+                        <option value="4-6" {{ old('stratum') == '4-6' ? 'selected' : '' }}>Estrato 4, 5 o 6
+                        </option>
                     </select>
                 </div>
 
@@ -117,7 +118,7 @@
                             <option value="{{ $service->id }}"
                                 {{ old('service_id') == $service->id ? 'selected' : '' }}>
                                 {{ ucfirst($service->name) }}
-                                @if($service->prices->isNotEmpty())
+                                @if ($service->prices->isNotEmpty())
                                     — ${{ number_format($service->prices->first()->price, 0, ',', '.') }}
                                 @endif
                             </option>
@@ -129,8 +130,10 @@
                     <label for="visit_schedule" class="form-group__label">Horario de visita</label>
                     <select id="visit_schedule" name="visit_schedule" class="form-group__input">
                         <option value="" disabled selected>Seleccione una opción</option>
-                        <option value="am" {{ old('visit_schedule') == 'am' ? 'selected' : '' }}>7 am a 12 pm</option>
-                        <option value="pm" {{ old('visit_schedule') == 'pm' ? 'selected' : '' }}>12 pm a 4 pm</option>
+                        <option value="am" {{ old('visit_schedule') == 'am' ? 'selected' : '' }}>7 am a 12 pm
+                        </option>
+                        <option value="pm" {{ old('visit_schedule') == 'pm' ? 'selected' : '' }}>12 pm a 4 pm
+                        </option>
                     </select>
                 </div>
 
@@ -162,5 +165,8 @@
         </div>
 
     </form>
+    @push('scripts')
+        @vite('resources/js/forms/validate-form.js')
+    @endpush
 
 </x-app-layout>

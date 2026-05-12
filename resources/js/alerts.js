@@ -56,12 +56,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-// ELIMINAR DE PREINSCRITOS
-window.confirmarEliminar = function(id, nombre) {
+// ELIMINAR DE PENDIENTES
+window.confirmarEliminarPending = function(id, nombre, tipo) {
     Swal.fire({
         icon: 'warning',
-        title: '¿Eliminar cliente?',
-        text: '¿Deseas eliminar a ' + nombre + '? Esta acción no se puede deshacer.',
+        title: '¿Eliminar visita?',
+        text: '¿Deseas eliminar la visita de ' + tipo + ' de ' + nombre + '? Esta acción no se puede deshacer.',
         showCancelButton: true,
         confirmButtonColor: '#ef4444',
         cancelButtonColor: '#344767',

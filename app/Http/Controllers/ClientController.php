@@ -17,7 +17,7 @@ class ClientController extends Controller
         }
 
         $services = Service::with('prices')->get();
-        return view('admin.clients.form', compact('services'));
+        return view('public.form', compact('services'));
     }
 
     public function store(Request $request)

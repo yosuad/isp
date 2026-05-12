@@ -92,7 +92,7 @@ class PreRegistrationController extends Controller
             \DB::commit();
 
             return redirect()
-                ->route('pre_registration.index')
+                ->route('preregistration.index')
                 ->with('success', "El usuario {$user->name} fue registrado correctamente.");
         } catch (\Throwable $e) {
             \DB::rollBack();
@@ -108,7 +108,7 @@ class PreRegistrationController extends Controller
             })
             ->paginate(16);
 
-        return view('admin.pre_registration.index', compact('users'));
+        return view('admin.preregistration.index', compact('users'));
     }
 
     public function edit($id)
@@ -119,7 +119,7 @@ class PreRegistrationController extends Controller
         $services    = Service::all();
         $prices      = ServicePrice::orderBy('price')->get();
 
-        return view('admin.pre_registration.edit', compact('user', 'userService', 'reference', 'services', 'prices'));
+        return view('admin.preregistration.edit', compact('user', 'userService', 'reference', 'services', 'prices'));
     }
 
     public function update(Request $request, $id)
@@ -244,7 +244,7 @@ class PreRegistrationController extends Controller
             // 7. Redirigir según el estado
             if ($validated['service_status'] === 'preinscrito') {
                 return redirect()
-                    ->route('pre_registration.edit', $user->id)
+                    ->route('preregistration.edit', $user->id)
                     ->with('success', "El usuario {$user->name} fue actualizado correctamente.");
             }
 
@@ -282,7 +282,7 @@ class PreRegistrationController extends Controller
         }
 
         return redirect()
-            ->route('pre_registration.index')
+            ->route('preregistration.index')
             ->with('success', 'Documentos subidos correctamente.');
     }
 
